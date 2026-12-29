@@ -112,8 +112,9 @@ trials; the alternating order showed no order effect in these samples.
 | Transaction | 223,602 | 223,538 |
 | Root | 223,674 | 223,610 |
 
-Split receipts run +64 B over fused — the extra `h_auth` binding in each
-v2/v3 journal. The split root artifact is asserted byte-identical to the
+The measured split leaf, transaction and root receipts are each 64 B larger
+than their fused counterparts. Their journals add a 32-byte credential image
+ID; only the credential journal contains `h_auth`. The split root artifact is asserted byte-identical to the
 serialized receipt, which is exactly the `validate_candidate` input, so
 serialized bytes, disk bytes, and the root-only validator payload are one
 number per artifact.
@@ -134,7 +135,7 @@ chains: the prover/verifier asymmetry is unchanged by the split.
 
 ### Observations
 
-- **Leaf delta is the EC delta.** 117.8 − 22.4 ≈ 95.4 s per fused leaf,
+- **Leaf timing difference.** 117.8 − 22.4 ≈ 95.4 s per fused leaf,
   consistent with moving `evaluate` (secp256k1 derivation) off the spend
   path; the split leaf proves only the `h_auth` check plus the tx effect.
 - **Tx and root are untouched**, as designed: both chains' tx effect checks

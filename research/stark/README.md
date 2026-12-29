@@ -317,15 +317,16 @@ Commands, from `research/stark`:
 HeightLocked outputs (only Plain features, byte value 0, are accepted by the
 parser); legacy output migration; more than two transactions per root receipt;
 a journal that binds block height or previous block hash (the root journal
-commits to `chain_id`, `guest_version`, the aggregate digest, and the
-anchor-set digest only — block binding is deferred to the consensus layer
+commits to `chain_id`, `guest_version`, child image IDs, the aggregate digest
+and the anchor-set digest — block binding is deferred to the consensus layer
 that embeds this receipt).
 
-**Privacy leakage.** The root receipt and journal are public: the published
-aggregate effect, the external/intermediate split, and the anchor set are all
-visible to anyone who can read the block. Cut-through still hides which
-intermediate output was spent relative to a full node that only sees the block,
-but the receipt itself reveals the protected-spend graph of the block.
+**Privacy leakage.** The serialized succinct root receipt carries digests of
+the aggregate and anchor set in its journal. The validator separately receives
+both transaction effects and the aggregate in `FinalEffect`, and authenticated
+records. It can classify external and intermediate inputs and link a matching
+output to its spend across the two transactions. The root journal itself does
+not enumerate these links. See [visibility by receipt](../../THREAT_MODEL.md#what-observers-learn).
 
 **Production gates (must close before any consensus use).**
 

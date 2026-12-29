@@ -29,6 +29,8 @@ Sources are references, not axioms. Exact commits are recorded for code before m
 
 ## RISC Zero stack (proof system)
 
+The [Metal investigation](research/stark/metal-investigation.md) distinguishes the macOS dependency build requirement from CPU execution of segment and recursive proving on the tested stack.
+
 The proof system is built on RISC Zero. Pins are recorded in `research/stark/{host,guest}/Cargo.lock` and `research/stark/guest/Cargo.toml` `[patch.crates-io]`:
 
 - `risc0-zkvm` =3.2.0, `risc0-zkp` =3.0.6, `risc0-binfmt` =3.0.6, `risc0-zkos-v1compat` =2.2.3, `risc0-zkvm-platform` =2.2.3.

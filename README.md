@@ -4,9 +4,9 @@
 
 ## The idea
 
-Mimblewimble (as used by Epic Cash and Grin) hides amounts and recipients. To stop anyone spending someone else's protected output, every node must be able to check: *whoever wants to spend this protected output possesses the secret wallet key behind its public part.* Today that check rests on a single assumption — that recovering the private key `k` from the public value `H = kG` (the elliptic-curve discrete-log problem, "EC DLP") is infeasible. If that assumption fails, say on a large quantum computer, the whole scheme falls: an attacker recovers keys and forges protected spends.
+Can a validator check authorization for a protected output even if elliptic-curve discrete logarithms (EC DLP) become easy? This prototype adds a **public authorization anchor** `P` to the record for an output commitment `C`. `P` is a domain-separated SHA-512 digest of wallet derivation data, not an elliptic-curve public key. The prototype assumes an authenticated association between `C` and `P`; it does not change deployed Epic Cash consensus.
 
-This prototype removes that dependency from the **spend critical path**. Instead of proving knowledge of an EC secret at spend time, the wallet derives an authorization secret offline from the wallet root and binds it to the output commitment `C` and public key `P` under SHA-512/HMAC. At spend time the prover presents only a hash-consistent proof that it knows that secret — no elliptic-curve scalar multiplication, no BIP32-style derivation, no blinding-factor dependency. The soundness of the authorization path is therefore **hash-only**: it does not rely on EC DLP hardness. Curve arithmetic still happens, but only in an offline **credential** produced once per protected output that never sits on the spend path (and in a fused v1 baseline kept for A/B comparison).
+The wallet proves the Epic derivation once per output, then reuses that credential when authorizing a transaction. The offline guest computes curve points to check the commitment. The additional authorization check relies on secret wallet material bound to `P`, rather than the difficulty of recovering a scalar from a point. The split spend guests perform no wallet curve derivation. They verify the credential recursively and bind knowledge of an output-specific secret to a transaction effect.
 
 This is a **research prototype / proof of feasibility** — not a production system, and not an inflation-detection or inflation-prevention mechanism. See [Honest limitations](#honest-limitations) and [`THREAT_MODEL.md`](THREAT_MODEL.md).
 
@@ -19,11 +19,11 @@ The proof system is built on [RISC Zero](https://www.risczero.com/) (STARKs over
 - **`authorized_tx_v2`** (transaction): folds one leaf claim per protected input and pins the leaf and credential guest image IDs, so a rogue credential guest cannot forge a claim.
 - **`cutthrough_v3`** (block root): performs Mimblewimble cut-through over the transaction effects and binds the receipt to the authenticated anchor-set digest, so direct block import needs no mempool history.
 
-All decision functions, journal builders, and digests live in one shared **`logic`** crate that both the guests and the host call identically, so guest and validator cannot drift. The host verifies a composite STARK, recursively compresses it, and serializes the receipt; a receiver accepts only `InnerReceipt::Succinct`, checks the exact journal, and verifies against an **image-ID allowlist** computed from its own local guest program and kernel. An unapproved credential image is rejected even if every STARK verifies.
+The guests and validator share decision and journal code in `logic`. The validator accepts only a succinct root receipt. It reconstructs the expected journal using locally approved leaf, transaction and credential image IDs, checks exact equality, then verifies the receipt under the approved root image. A valid proof for a different program is not sufficient.
 
 ## Measured results
 
-One machine (Apple M4 Pro, CPU-only), one locked release toolchain, identical fixtures. Full methodology and raw samples: [`research/stark/credential-split-benchmark.md`](research/stark/credential-split-benchmark.md).
+One Apple M4 Pro, CPU proving, fixed release build and synthetic fixtures. Proving medians cover five paired trials. The critical path sums two leaves, two transaction proofs and one root, excluding credential issuance. [Methodology and raw samples](research/stark/credential-split-benchmark.md).
 
 | Stage | Split chain | Fused v1 baseline | Ratio |
 |---|---:|---:|---:|
@@ -33,28 +33,28 @@ One machine (Apple M4 Pro, CPU-only), one locked release toolchain, identical fi
 | Root verification (stored wire) | ~62 ms | ~46 ms | — |
 | Credential proving (offline, once per output) | ~129–137 s, peak RSS ~9.9 GiB | n/a | n/a |
 
-The leaf delta is the EC delta: moving `evaluate` (secp256k1 derivation) off the spend path. Transaction and root stages are hash-based and unchanged. The end-to-end ratio is lower than the leaf ratio (Amdahl): the unchanged transaction + root stages do not shrink.
+The largest measured change was in leaf proving, consistent with moving `evaluate` offline. Transaction and root proving times were similar across variants. The memory figure comes from a separate credential-only run.
 
 ## Honest limitations
 
 - **Research prototype only.** Not production security, not consensus-ready, not audited.
 - **Not inflation detection or prevention.** This work makes protected-output authorization independent of EC DLP. It does not detect or prevent monetary inflation and makes no supply-integrity claim.
-- **Not general post-quantum security.** Only the spend critical path is made DLP-independent. Curve derivation still occurs in the offline credential (and in the fused baseline); the credential itself is not post-quantum.
-- **Residual assumptions:** RISC Zero STARK soundness, SHA-512/HMAC collision resistance, and integrity of the validator's image-ID allowlist. EC `evaluate` remains in the credential guest and the fused leaf.
+- **No formal post-quantum guarantee.** Executing curve arithmetic in the credential guest does not itself require DLP hardness. DLP independence is a design goal for this authorization relation, not a proof of quantum security for the credential, proof system or protocol.
+- **Assumptions:** secret wallet material, SHA-512 preimage and second-preimage resistance, HMAC-SHA512 pseudorandomness, binding SHA-256 digests, recursive STARK knowledge soundness, authenticated anchors and trusted guest image IDs. See the [threat model](THREAT_MODEL.md).
 - **Single-machine numbers.** All timings and sizes are one-machine measurements on synthetic fixtures, not consensus or production claims. Proof bytes are not wire-deterministic across runs; the verifiable commitments are the journals and the image IDs.
-- **Privacy leakage.** The root receipt and journal are public and reveal the protected-spend graph of the block.
+- **Privacy.** The root journal commits to the aggregate and anchor set by digest. The validator separately receives both transaction effects, so it can match an output of the first to an input of the second, even when cut-through removes it from the aggregate. The root receipt alone does not list those links.
 
 Full limit and production-gate discussion: [`research/stark/README.md`](research/stark/README.md) (§ "Limits, privacy, and production gates").
 
 ## Build and reproduce
 
-Requirements: Rust 1.99.1 and Python 3 with Xcode Metal tools (host proving uses Metal kernels). Dependencies are pinned by the committed `Cargo.lock` files; the Cargo commands below use `--locked`. From `research/stark/`:
+Tested on macOS with Rust 1.99.1 and Python 3. Guest builds use Rust nightly with `rust-src` for `-Z build-std`. Xcode Metal tools are required to build host dependencies. With the tested RISC Zero 3.2.0 stack, [both segment and recursive proving ran on the CPU](research/stark/metal-investigation.md). `--locked` enforces the committed dependency locks, not a compiler version. From `research/stark/`:
 
 ```sh
 # Logic crate (pure decision functions) — plain cargo is correct here
 cargo test --locked --release --manifest-path logic/Cargo.toml
 
-# Build guest images, then run/check the chain
+# Build guest images, then run the execution check
 sh build_guest.sh --locked
 python3 metal_build.py run --release --locked -- execute
 
@@ -69,7 +69,7 @@ Fixture conformance (pure Python, no prover): from the repository root, `python3
 ## Repository layout
 
 - `research/stark/` — the STARK experiment: `logic/` (shared decision crate), `guest/` (RISC-V guests), `host/` (prover/validator), `metal_build.py` + `build_guest.sh` + `reprove_split.sh` (reproducibility), `README.md` (technical record), `SUMMARY.md` (German executive summary), `credential-split-benchmark.md` (measurements).
-- `research/vectors/` — pinned test fixtures (synthetic seeds, public by design), `EPIC_DERIVATION_RELATION.md` (the Epic reference predicate the logic crate implements), `mwid_*.rs` (original examples depending on pinned Epic crates).
+- `research/vectors/` — synthetic fixtures and `mwid_*.rs` examples. The [Epic derivation predicate](research/EPIC_DERIVATION_RELATION.md) describes the reference relation.
 - `THREAT_MODEL.md` — adversary model and what is / is not proven.
 - `SOURCES.md` — exact upstream commits and dependency pins.
 

@@ -35,8 +35,8 @@ Bei Mimblewimble können Zwischen-Ausgänge spurlos verschwinden („Cut-Through
 Alle Ebenen werden zu **einem einzigen Block-Root-Beweis (~223 kB)** verdichtet, den jeder Node pro Block in ~100 ms prüfen kann. Weil der Validator nur finalisierte Transaktions-Effekte plus Receipt prüft — ohne Mempool-Historie — funktioniert der Beweis auch beim direkten Block-Import für frische Nodes.
 ## 4. Privacy-Eigenschaften
 
-- **Geheim bleiben:** der Ableitungsschlüssel `sk` (Master-Secret `root`), die Blindierungsfaktoren `r` und `v`, der Switch-Typ.
-- **Öffentlich:** der 17-Byte-Index `i`, die Pedersen-Commitments `C` und der Anker `P`.
+- **Private Eingaben:** `root`, Chain-Code, 17-Byte-Index `i`, Betrag `v` und Switch-Typ. Der abgeleitete Blindierungsfaktor `r` steht ebenfalls nicht im Journal. Die Testvektoren sind öffentlich.
+- **Sichtbarkeit:** Credential- und Leaf-Journale verknüpfen `C` mit dem öffentlichen Autorisierungsanker `P`. Das Root-Journal enthält nur Digests für Aggregat und Ankermenge. Der Validator erhält beide Transaktionseffekte separat und kann Zwischenoutputs ihren Ausgaben zuordnen.
 - Verknüpfung über die Ableitung: `P = SHA512(domain ‖ root ‖ chain ‖ i)`; die BIP32-artige HMAC-SHA512-Ableitung vom geheimen `root` über den Pfad muss den committeten Schlüssel reproduzieren — bewiesen, ohne `root` oder den abgeleiteten Schlüssel preiszugeben.
 
 ## 5. Was gebaut wurde (Tasks 1–5, alle abgeschlossen)
