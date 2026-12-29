@@ -1,0 +1,50 @@
+{
+  "aggregate": {
+    "inputs": [
+      "10b0fd5e229e209998439b664483fb39e1c83a7b339027d4c7744c94eecfa484"
+    ],
+    "kernels": [
+      "28eb7c0bacb3c53c1fd12acac7999e720bf0b0b80f30dd5f9e1b9860e7294429",
+      "a49c05f3817fb8371019c27ce94079e96671d3ef4f9d04fd46912fd8b7a93e5f"
+    ],
+    "outputs": [
+      "94bbbc6d0fc996003494a1dd0ea0399b532ff5083c73872a3786dce7be1db230"
+    ]
+  },
+  "blake2b_selftest": {
+    "b256_abc": "bddd813c634239723171ef3fee98579b94964e3bb1cb3e427262c8c068d52319",
+    "b256_empty": "0e5751c026e543b2e8ab2eb06099daa1d1e5df47778f7787faab45cdf12fe3a8",
+    "b256_pattern300": "940563f11807c8ba3192299e05cf544b82463742c8a5e80c2a5d81751cd8b0ca",
+    "b512_abc": "ba80a53f981c4d0d6a2797b69f12f6e94c212f14685ac4b74b12bb6fdbffa2d17d87c5392aab792dc252d5de4533cc9518d38aa8dbf1925ab92386edd4009923",
+    "b512_empty": "786a02f742015903c6c6fd852552d272912f4740e15847618a86e217f71f5419d25e1031afee585313896444934eb04b903a685b1448b755d56f701afe9be2ce"
+  },
+  "format": "mwid-cutthrough-hashes-v1",
+  "source": {
+    "epic_core_commit": "9eebde56ec2a8dfa3a5ab0ccfb474a543ae85344",
+    "fixture": "cutthrough-v1.json",
+    "fixture_sha256": "b70aa6b46f8d9070a70da6fcd4bf0197c58c8359fb17bdc41b516c571a636dbc",
+    "oracle": "mwid_hashoracle.rs"
+  },
+  "t1": {
+    "inputs": [
+      "10b0fd5e229e209998439b664483fb39e1c83a7b339027d4c7744c94eecfa484"
+    ],
+    "kernels": [
+      "28eb7c0bacb3c53c1fd12acac7999e720bf0b0b80f30dd5f9e1b9860e7294429"
+    ],
+    "outputs": [
+      "49f76b1c40a6bb73beae8904103471055f1c41fe3882b24794c2dce869e0909d"
+    ]
+  },
+  "t2": {
+    "inputs": [
+      "49f76b1c40a6bb73beae8904103471055f1c41fe3882b24794c2dce869e0909d"
+    ],
+    "kernels": [
+      "a49c05f3817fb8371019c27ce94079e96671d3ef4f9d04fd46912fd8b7a93e5f"
+    ],
+    "outputs": [
+      "94bbbc6d0fc996003494a1dd0ea0399b532ff5083c73872a3786dce7be1db230"
+    ]
+  }
+}

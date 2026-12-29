@@ -1,0 +1,44 @@
+{
+  "format": "mwid-epic-derivation-vector-v1",
+  "domain_tag_hex": "4d5749443a455049432d4348414c4c454e47452d524553504f4e53453a763100",
+  "root_material_encoding": "master.secret_key[32] || master.chain_code[32]",
+  "identifier_encoding": "Identifier::to_bytes(): depth byte || four big-endian u32 child indices",
+  "visibility": {
+    "identifier": "private_witness",
+    "public_statement_fields": ["chain_id", "commitment", "anchor", "challenge"]
+  },
+  "source": {
+    "epic_core_commit": "9eebde56ec2a8dfa3a5ab0ccfb474a543ae85344",
+    "secp_rust_commit": "1131a20920576413cd949e012a160561080324c1",
+    "secp_c_commit": "69adeea7667cfe99bbeb381a683ecf20bc448108",
+    "generator": "pinned Epic ExtKeychain::derive_key and ExtKeychain::commit"
+  },
+  "cases": [
+    {
+      "name": "regular_hardened_path",
+      "root_secret_hex": "78741ffc9bd8df5afbafaecd79a81d1377f429b934f40d7d742a5c18958ec505",
+      "root_chain_code_hex": "98dcb109cef0b07ca9ae120334b8f257a85dea5ac5291f1ec7bb8f353125a68b",
+      "identifier_witness_hex": "0280000000000000070000000000000000",
+      "depth": 2,
+      "path_components": [2147483648, 7, 0, 0],
+      "amount": 123456789,
+      "switch_type": "Regular",
+      "blind_hex": "a0a0634fd557e28a9852da90ec074f8dcef06ea95c1acce326620bb0e273e6cc",
+      "commitment_hex": "08d76515f5683ce67409b65dfd5bda7d262373154714e2a7b5d4ecd7cee9b2501b",
+      "anchor_p_hex": "15aa04b73721e1bc8e723d335dbf97a1a04c0faf5d9362917fdb60f5078525ab767eb6d0271996ffa32a852f714df5728bba66f06ca73abdb460e85a9c60b382"
+    },
+    {
+      "name": "none_normal_path",
+      "root_secret_hex": "78741ffc9bd8df5afbafaecd79a81d1377f429b934f40d7d742a5c18958ec505",
+      "root_chain_code_hex": "98dcb109cef0b07ca9ae120334b8f257a85dea5ac5291f1ec7bb8f353125a68b",
+      "identifier_witness_hex": "0100000002000000000000000000000000",
+      "depth": 1,
+      "path_components": [2, 0, 0, 0],
+      "amount": 42,
+      "switch_type": "None",
+      "blind_hex": "b8bd9e991e1ef8bf194d56530fd193d691680fbef57ffc95d4ab431d749b28c3",
+      "commitment_hex": "0834ed493998d5618545d763fc6b5dd37825dc516f20dc0cca67278b4b6be7f794",
+      "anchor_p_hex": "28ad05bd3a8690001934ce808c1af9446d20a1850261a041a4f3988ab3b498407366b576e851911ff46235da91b1a1a8c907c6cde068483f18172d78f35c073e"
+    }
+  ]
+}

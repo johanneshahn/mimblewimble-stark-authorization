@@ -1,0 +1,66 @@
+{
+  "blind_encoding": "Keychain::derive_key output (post blind_switch for Regular)",
+  "format": "mwid-cutthrough-witnesses-v1",
+  "identifier_encoding": "Identifier::to_bytes(): depth byte || four big-endian u32 child indices",
+  "root_material_encoding": "master.secret_key[32] || master.chain_code[32]",
+  "source": {
+    "epic_core_commit": "9eebde56ec2a8dfa3a5ab0ccfb474a543ae85344",
+    "generator": "pinned Epic ExtKeychain::derive_key and ExtKeychain::commit"
+  },
+  "witnesses": [
+    {
+      "amount": 123456789,
+      "anchor_p_hex": "15aa04b73721e1bc8e723d335dbf97a1a04c0faf5d9362917fdb60f5078525ab767eb6d0271996ffa32a852f714df5728bba66f06ca73abdb460e85a9c60b382",
+      "blind_hex": "a0a0634fd557e28a9852da90ec074f8dcef06ea95c1acce326620bb0e273e6cc",
+      "commitment_hex": "08d76515f5683ce67409b65dfd5bda7d262373154714e2a7b5d4ecd7cee9b2501b",
+      "depth": 2,
+      "identifier_witness_hex": "0280000000000000070000000000000000",
+      "name": "alice",
+      "path_components": [
+        2147483648,
+        7,
+        0,
+        0
+      ],
+      "root_chain_code_hex": "98dcb109cef0b07ca9ae120334b8f257a85dea5ac5291f1ec7bb8f353125a68b",
+      "root_secret_hex": "78741ffc9bd8df5afbafaecd79a81d1377f429b934f40d7d742a5c18958ec505",
+      "switch_type": "Regular"
+    },
+    {
+      "amount": 123456787,
+      "anchor_p_hex": "7b66fddcf94b34fdbca6114d32d08ca9035ce907731902c8aa57c0219f26820901895272ed9f42c6226860d59de04e2ca3f09e4cbb09fa7b95920a65af5eb5dc",
+      "blind_hex": "589e0796285cea2c1930f9ef4d3f2d0d199e2111578345db7aae34fea6c7c67d",
+      "commitment_hex": "09976c25c5c340f8bd448b0486c79902286db91a6c5015a937a206d2ae06f841c2",
+      "depth": 1,
+      "identifier_witness_hex": "010000000b000000000000000000000000",
+      "name": "bob",
+      "path_components": [
+        11,
+        0,
+        0,
+        0
+      ],
+      "root_chain_code_hex": "98dcb109cef0b07ca9ae120334b8f257a85dea5ac5291f1ec7bb8f353125a68b",
+      "root_secret_hex": "78741ffc9bd8df5afbafaecd79a81d1377f429b934f40d7d742a5c18958ec505",
+      "switch_type": "Regular"
+    },
+    {
+      "amount": 123456785,
+      "anchor_p_hex": "3f953f5dedf2ec5a535aa7ec440b4955a685dbb4b4453227f80b988b721b1fb4e7d32a25144b7bd071737ed3e4a03e2a603fc8a293c0ce54347540ca5e22fcce",
+      "blind_hex": "38f1a6f95b91943e44180b31269425a6711ff47b4a46c399f3c6feebad828b09",
+      "commitment_hex": "08a46be622ab2a6201ae8006f43a7adac82564721b760805d37b78564d28c33ece",
+      "depth": 1,
+      "identifier_witness_hex": "010000000c000000000000000000000000",
+      "name": "charlie",
+      "path_components": [
+        12,
+        0,
+        0,
+        0
+      ],
+      "root_chain_code_hex": "98dcb109cef0b07ca9ae120334b8f257a85dea5ac5291f1ec7bb8f353125a68b",
+      "root_secret_hex": "78741ffc9bd8df5afbafaecd79a81d1377f429b934f40d7d742a5c18958ec505",
+      "switch_type": "Regular"
+    }
+  ]
+}

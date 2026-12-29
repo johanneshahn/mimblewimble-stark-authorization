@@ -1,0 +1,182 @@
+[
+  {
+    "amount": 100005,
+    "anchor_p_hex": "f429e03c2ef3b88e88474bd9e36f8a47629cf6ae3ca7984e9fc51736b18d16a5cbead378746416b54bb4d65f47ed8c3bddd72271122f5c4decf2955455cf902e",
+    "blind_hex": "802635eebc5346fda884bb3aed5a1b2c8c97d8b67a9acfd1f5d4b92072b86cf3",
+    "commitment_hex": "08306a6f3d41dc484316eca0d6723b73557d31ff1f0b2baf716ab67a89d61a33a9",
+    "depth": 2,
+    "identifier_witness_hex": "0280000000000000078000000100000003",
+    "name": "wallet_5",
+    "path_components": [
+      2147483648,
+      7,
+      2147483649,
+      3
+    ],
+    "root_chain_code_hex": "48f27e29ee6845d3915c0f20651c72e91757612ac0d2d03db1257d0ac10305b1",
+    "root_secret_hex": "ae96d6026b0f58ce04c58f7453f505d7afd5053025f51c643636a6f8611b1b1d",
+    "switch_type": "None"
+  },
+  {
+    "amount": 100001,
+    "anchor_p_hex": "571188cbfa2837c8c7009c46ad07d9c2f5f4d98e4c8f55f7b471a06419384268733068ccd3482ebc9d052023cadbc0e1988e27a614da8e5420c27444de79d7ec",
+    "blind_hex": "55833c5add8755dbcecfec4baa289fce287116dbdf3b4c202a9d7aa54c847b2c",
+    "commitment_hex": "0838bcfa5c04406fd242707929c53b04217ef00ed0c1aa664cb2a66754f3f3059d",
+    "depth": 2,
+    "identifier_witness_hex": "0280000000000000078000000100000003",
+    "name": "wallet_1",
+    "path_components": [
+      2147483648,
+      7,
+      2147483649,
+      3
+    ],
+    "root_chain_code_hex": "e9ae0b5b7500a254d85abd182602ac13e0fd08e3c7c1bbeb5c6654a981d08be1",
+    "root_secret_hex": "e56ac4027c114db948246d3fb0835562606b6dee03c7b0d8a32b8aa2f27998b6",
+    "switch_type": "None"
+  },
+  {
+    "amount": 100006,
+    "anchor_p_hex": "414d0c46c25ea4b86a96a6583c63c019e9dce1736550205dc2f25af532728489385e1c951f8b61fb85a1895edc676faa7892c85fb1867f30a3b7d5845b3b7e02",
+    "blind_hex": "4873222b7982c09d65b6152bf3c5a33619759ad7091380cdeaaa54c1c3c26be8",
+    "commitment_hex": "0874b3c7a069c199548ad7b2c4de4593a21d46c7e9f8e71cd0d614004da0fc182d",
+    "depth": 3,
+    "identifier_witness_hex": "0380000000000000078000000100000003",
+    "name": "wallet_6",
+    "path_components": [
+      2147483648,
+      7,
+      2147483649,
+      3
+    ],
+    "root_chain_code_hex": "304950f3eeb75a320ad8aab9e2034ef0f730395511c72583c5af41510d3d924b",
+    "root_secret_hex": "6bbc17e61e88aa7eed6a40f268b457c2932083485458b7962d9be5b24520309c",
+    "switch_type": "Regular"
+  },
+  {
+    "amount": 100004,
+    "anchor_p_hex": "17ce200b0be90bbfd9172efe27c00b75d80d6d3d9c42e48f884c56bf974d6b2396d1a0c30d5e9fb18ac9965b1725d5f6333210c02243970969b2e97da8f1e94e",
+    "blind_hex": "f4aad6a9f6ad3f96bfe90d1013eeef1ae6a43834c08a3f9ef271e94869a33284",
+    "commitment_hex": "08bc524e37f7b9507c6a338b91429862dbda69087406d46d12c373166902630708",
+    "depth": 1,
+    "identifier_witness_hex": "0180000000000000078000000100000003",
+    "name": "wallet_4",
+    "path_components": [
+      2147483648,
+      7,
+      2147483649,
+      3
+    ],
+    "root_chain_code_hex": "33ab71e699b007c5487a6ab94906071d3179a8f380c42481b19710c99ed2e276",
+    "root_secret_hex": "a53a230a468a63c435b30c2cbb043ade87546ed90471f04fdf1af2f8517816c1",
+    "switch_type": "Regular"
+  },
+  {
+    "amount": 100008,
+    "anchor_p_hex": "46e1260d99108954b26e2acad647636df6adfcd9fa881ba67f2623f31813a4be34a0ab8e5efdc5bbd406916395fac8029b69868431464181bbd15e1eb387115f",
+    "blind_hex": "73529ba0e663b9ea1ca95419e2868304f916764e9d612581ce0183b1eaa31ec3",
+    "commitment_hex": "0918b5b5cb965ba278c2f2d0aaf4b743fc21065be58686c04ce201552a229a0e62",
+    "depth": 1,
+    "identifier_witness_hex": "0180000000000000078000000100000003",
+    "name": "wallet_8",
+    "path_components": [
+      2147483648,
+      7,
+      2147483649,
+      3
+    ],
+    "root_chain_code_hex": "b4fcbd6aef080732f3f700cbc0db7b33b64a9cff5c82557b4f124d9da9572c53",
+    "root_secret_hex": "c3d31553a592dbc55aa6ae9ddd1d069e37f361b0a9074a78ce0a891df4bf7fcc",
+    "switch_type": "Regular"
+  },
+  {
+    "amount": 100007,
+    "anchor_p_hex": "579156f04773a885605c3931caab377ef576a4172fae53cd11f4363d2389af544eb8262ceb52824fb927a863526e7390adca4d103cc63c48b9ee410232454b5f",
+    "blind_hex": "9c5a703045d6ac09c2180bb8bef0d7d8e57a175f096269821c4681fc5aaa5b0e",
+    "commitment_hex": "0970bcca440cf6e6a0655757c615ce5b950282115acbe8a68ccb377ab84df5a31a",
+    "depth": 4,
+    "identifier_witness_hex": "0480000000000000078000000100000003",
+    "name": "wallet_7",
+    "path_components": [
+      2147483648,
+      7,
+      2147483649,
+      3
+    ],
+    "root_chain_code_hex": "34d063f8acf96a8cab4c41e6630f09b51f185a4c7f5541d7f886a642fa635011",
+    "root_secret_hex": "e61a1bda30870d83dafe0c119fd7c4e6d6a63af4e14201e34a4d8b79296eaea3",
+    "switch_type": "None"
+  },
+  {
+    "amount": 100002,
+    "anchor_p_hex": "28c2ed8ffeeaafa48c28bd47373bb9c8268256ac8e2edb9c23881f4822a80494947e56de151437c40575d93062bd4025ffb58e0b30fb8e5527a44decbd8e0113",
+    "blind_hex": "1ab82330928486c78b989bdf3b8746fec891c7b69bf4480db4315771589ba040",
+    "commitment_hex": "09a15cdd498b1bf9a0399f64b2fb090dfee83ccdbb203c1a054606ed61569eabe7",
+    "depth": 3,
+    "identifier_witness_hex": "0380000000000000078000000100000003",
+    "name": "wallet_2",
+    "path_components": [
+      2147483648,
+      7,
+      2147483649,
+      3
+    ],
+    "root_chain_code_hex": "5e44ac467421c86a10768e6bca17638825c3906613ddfb0a7101d38a848f4367",
+    "root_secret_hex": "843eed3d04c44f98a1b1ac904ae693b7ab0287ab22d3cf7aac688ab02af6dafd",
+    "switch_type": "Regular"
+  },
+  {
+    "amount": 100009,
+    "anchor_p_hex": "4f8172d253d495e7ca42719a90c43e582a3fcdaaeb373d44301c4c28b2c1180641850eeedcab05bc322764428fcbf87213c828b0b301c0f63eb5872d796e6a68",
+    "blind_hex": "bc2c1178d4552bece45566a7800155efdee1ca164549f03414056f0d88d8a848",
+    "commitment_hex": "09c7d3f24f2342515c9114138daf9084252918bb93a851ed233c61431313a80a6a",
+    "depth": 2,
+    "identifier_witness_hex": "0280000000000000078000000100000003",
+    "name": "wallet_9",
+    "path_components": [
+      2147483648,
+      7,
+      2147483649,
+      3
+    ],
+    "root_chain_code_hex": "ea7e83af6da4a4efd764cb47c9118d80b59112f913ac872901e0b9f1b0040587",
+    "root_secret_hex": "15713c5a079e92530698a19add176a62b124e26cbc61655564dc425ca5d88e0b",
+    "switch_type": "None"
+  },
+  {
+    "amount": 100000,
+    "anchor_p_hex": "166bed11d3f59949dac9a9bab1ae42cae940f43b4627f2f33e26a99f9ebecf58fa282031d32b80801bb76d07ba95864ee85d08ce4d554529858bb474c09227b2",
+    "blind_hex": "bb8fc454bad7c9470aa4da08770ba7ad1d2ee5c23b6fb3e79f9e3bba0f66d5ab",
+    "commitment_hex": "09ea3ce1cefd7b284b4762cf953093d2baf71b4915bdb473eb97e48f2531462e83",
+    "depth": 1,
+    "identifier_witness_hex": "0180000000000000078000000100000003",
+    "name": "wallet_0",
+    "path_components": [
+      2147483648,
+      7,
+      2147483649,
+      3
+    ],
+    "root_chain_code_hex": "838a65761696f876fa9f57a17f80b820b761a9ee5469c836773d720440602959",
+    "root_secret_hex": "1b96c36c8ea19cca9a107a43cb4375cf8bbbf72417dd584297411f54c5eb2533",
+    "switch_type": "Regular"
+  },
+  {
+    "amount": 100003,
+    "anchor_p_hex": "7a2bc84834f9cf9175cea2d5e93b050b3b2fb3cbcba1e7504a20025502876fab9eba9aa07ae9411d8ebee2924e4ecd94b5e251bf42e8a06868991b9d5a62e815",
+    "blind_hex": "c0ecd8d8f027f66ece9898a06061584fdd32e1d198e8ec6c9647a9b1cc035dc2",
+    "commitment_hex": "09eff359809992570ec738a7f750222aef9c448b449c11dc2e50099deccbcec597",
+    "depth": 4,
+    "identifier_witness_hex": "0480000000000000078000000100000003",
+    "name": "wallet_3",
+    "path_components": [
+      2147483648,
+      7,
+      2147483649,
+      3
+    ],
+    "root_chain_code_hex": "076856741cb99a53c34f355a8aca50abd7b22d62dd06bfcacf4c0aa44952507f",
+    "root_secret_hex": "9ec46e653abb6ba9f6fece803e2b438a3db5909ff62d096472a18c2964f98500",
+    "switch_type": "None"
+  }
+]

@@ -1,0 +1,19 @@
+[package]
+name = "epic-stark-guest"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+k256 = { version = "0.13.4", default-features = false, features = ["digest"] }
+epic-stark-logic = { path = "../logic" }
+risc0-zkvm = { version = "=3.2.0", default-features = false, features = ["std"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[patch.crates-io]
+crypto-bigint = { git = "https://github.com/risc0/RustCrypto-crypto-bigint.git", rev = "3ab63a6f1048833f7047d5a50532e4a4cc789384" }
+k256 = { git = "https://github.com/risc0/RustCrypto-elliptic-curves.git", rev = "7d4a8d6477e258ce4169ee4669cf92aee0582c39" }
